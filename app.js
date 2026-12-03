@@ -1,0 +1,463 @@
+(() => {
+  'use strict';
+
+  const $ = (s) => document.querySelector(s);
+  const state = { data: null, cat: 0, q: '', only: false };
+  const cart = new Map(); // key -> jumlah
+  let index = new Map();  // key -> { cat, item, sub }
+  const CART_KEY = 'cart';
+  const openKeys = new Set();
+  let errDetail = null;
+
+  /* ---------- bahasa ---------- */
+  const T = {
+    en: {
+      loading: 'Loading catalog…', avail: '{n} options available', search: 'Search items or options',
+      only: 'Available only', one: '1 option', many: '{n} options', oneAv: '1 option available', manyAv: '{n} options available',
+      stock: 'Stock {n}', soldOut: 'Sold out', ready: 'Ready', notReady: 'Not ready', noInfo: 'No info',
+      ask: 'Ask admin', add: 'Add', category: 'Category', unnamed: '(no name)',
+      empty: 'Nothing matches. Clear the search or turn off “Available only”.',
+      errLoad: 'Could not load list.json. ', errFile: 'This page was opened as a file. Open it through GitHub Pages or a local server.',
+      errGeneric: 'Make sure list.json is in the same folder and is valid JSON.', retry: 'Try again', failedSummary: 'Catalog could not be loaded.',
+      noContact: 'Store contact is not set yet.', copied: 'Message copied. Paste it in the {c} chat.',
+      hi: 'Hi {shop}, I want to order:', priceNone: '(not set, please tell me)', still: 'Are they all still available?',
+      cart: 'Cart', close: 'Close', total: 'Total', clear: 'Clear cart', itemOne: '1 item', itemMany: '{n} items',
+      inc: 'Increase', dec: 'Decrease', sendVia: 'Order via {c}', totalPartial: '(excl. items without a price)',
+      unpricedNote: '{n} item(s) have no price yet and are not in the total. Admin will confirm.',
+      cartChanged: 'Some cart items were removed because they are no longer available.'
+    },
+    id: {
+      loading: 'Memuat katalog…', avail: '{n} pilihan tersedia', search: 'Cari item atau pilihan',
+      only: 'Hanya yang tersedia', one: '1 pilihan', many: '{n} pilihan', oneAv: '1 pilihan tersedia', manyAv: '{n} pilihan tersedia',
+      stock: 'Stok {n}', soldOut: 'Habis', ready: 'Ready', notReady: 'Tidak ready', noInfo: 'Belum ada info',
+      ask: 'Tanya admin', add: 'Tambah', category: 'Kategori', unnamed: '(tanpa nama)',
+      empty: 'Tidak ada yang cocok. Hapus kata pencarian atau matikan filter “Hanya yang tersedia”.',
+      errLoad: 'Gagal memuat list.json. ', errFile: 'Halaman dibuka langsung dari file. Buka lewat link GitHub Pages atau server lokal.',
+      errGeneric: 'Pastikan list.json ada di folder yang sama dan isinya JSON yang valid.', retry: 'Coba lagi', failedSummary: 'Katalog belum bisa dimuat.',
+      noContact: 'Kontak toko belum diisi.', copied: 'Pesan disalin. Tempel di chat {c}.',
+      hi: 'Halo {shop}, saya mau pesan:', priceNone: '(belum ada, mohon info)', still: 'Apakah semuanya masih tersedia?',
+      cart: 'Keranjang', close: 'Tutup', total: 'Total', clear: 'Kosongkan keranjang', itemOne: '1 item', itemMany: '{n} item',
+      inc: 'Tambah jumlah', dec: 'Kurangi jumlah', sendVia: 'Pesan lewat {c}', totalPartial: '(belum termasuk item tanpa harga)',
+      unpricedNote: '{n} item belum ada harga dan belum masuk total. Admin akan konfirmasi.',
+      cartChanged: 'Sebagian item di keranjang dihapus karena sudah tidak tersedia.'
+    }
+  };
+  const CAT_EN = { jasa: 'Services', items: 'Items', tools: 'Tools' };
+
+  /* ---------- gambar item ----------
+     Isi di sini, tanpa menyentuh list.json. Kiri = nama item persis seperti di list.json,
+     kanan = path gambar di folder img/. Item yang tidak ada di sini pakai placeholder. */
+  const IMG = {
+    // 'Kill Achievement': 'img/kill-achievement.png',
+  };
+
+  let lang = null;
+  try { lang = localStorage.getItem('lang'); } catch (e) { /* storage bisa kosong */ }
+  if (lang !== 'en' && lang !== 'id') lang = /^id/i.test(navigator.language || '') ? 'id' : 'en';
+
+  const t = (k, n) => {
+    const s = T[lang][k];
+    return n == null ? s : s.replace('{n}', n);
+  };
+
+  /* ---------- helpers ---------- */
+  // Teks selalu lewat append() (aman), tidak pernah innerHTML.
+  function el(tag, props, ...kids) {
+    const n = document.createElement(tag);
+    if (props) {
+      for (const [k, v] of Object.entries(props)) {
+        if (v == null || v === false) continue;
+        if (k === 'class') n.className = v;
+        else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+        else n.setAttribute(k, v === true ? '' : v);
+      }
+    }
+    for (const kid of kids.flat()) if (kid != null && kid !== false) n.append(kid);
+    return n;
+  }
+  const str = (v) => (typeof v === 'string' ? v : v == null ? '' : String(v));
+  const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+  const list = (v) => (Array.isArray(v) ? v : []);
+  const catName = (c) => (lang === 'en' && CAT_EN[c.id]) || str(c.nama) || t('category');
+
+  function fmtPrice(v) {
+    const n = num(v);
+    if (n <= 0) return null; // 0 = harga belum diisi
+    return Number.isInteger(n) ? '$' + n : '$' + n.toFixed(2);
+  }
+
+  function subKind(item, sub) {
+    if (item.tipe === 'stok' || item.tipe === 'ready') return item.tipe;
+    if ('stok' in sub) return 'stok';
+    if ('ready' in sub) return 'ready';
+    return 'none';
+  }
+
+  function statusOf(item, sub) {
+    const kind = subKind(item, sub);
+    if (kind === 'stok') {
+      const n = num(sub.stok);
+      return n > 0 ? { ok: true, cls: 'ok', text: t('stock', n) } : { ok: false, cls: 'bad', text: t('soldOut') };
+    }
+    if (kind === 'ready') {
+      return sub.ready === true ? { ok: true, cls: 'ok', text: t('ready') } : { ok: false, cls: 'bad', text: t('notReady') };
+    }
+    return { ok: false, cls: '', text: t('noInfo') };
+  }
+
+  let toastTimer, toastClear;
+  function toast(msg) {
+    const box = $('#toast');
+    clearTimeout(toastTimer);
+    clearTimeout(toastClear);
+    box.textContent = msg;
+    void box.offsetWidth; // paksa reflow supaya animasi muncul tetap jalan setelah display:none
+    box.classList.add('show');
+    toastTimer = setTimeout(() => {
+      box.classList.remove('show');
+      // kosongkan teks setelah animasi keluar selesai, supaya :empty menyembunyikan kotaknya
+      toastClear = setTimeout(() => { box.textContent = ''; }, 300);
+    }, 3500);
+  }
+
+  /* ---------- kontak & pesan ---------- */
+  function contacts() {
+    const k = (state.data && state.data.config && state.data.config.kontak) || {};
+    const wa = str(k.whatsapp).replace(/\D/g, '');
+    const tg = str(k.telegram).trim()
+      .replace(/^https?:\/\/t\.me\//i, '').replace(/^t\.me\//i, '').replace(/^@/, '');
+    const fb = str(k.facebook).trim();
+    const out = [];
+    if (wa) out.push({ label: 'WhatsApp', url: 'https://wa.me/' + wa, chat: (m) => 'https://wa.me/' + wa + '?text=' + encodeURIComponent(m) });
+    if (tg) out.push({ label: 'Telegram', url: 'https://t.me/' + encodeURIComponent(tg), chat: () => 'https://t.me/' + encodeURIComponent(tg), copy: true });
+    if (/^https?:\/\//i.test(fb)) out.push({ label: 'Facebook', url: fb, chat: () => fb, copy: true });
+    return out;
+  }
+
+  /* ---------- keranjang ---------- */
+  const keyOf = (cat, item, sub) => JSON.stringify([str(cat.id || cat.nama), str(item.nama), str(sub.nama)]);
+  const maxQty = (item, sub) => (subKind(item, sub) === 'stok' ? num(sub.stok) : 99);
+  const itemsLabel = (n) => (n === 1 ? t('itemOne') : t('itemMany', n));
+
+  function saveCart() {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(Object.fromEntries(cart))); } catch (e) { /* abaikan */ }
+  }
+
+  function loadCart() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(CART_KEY) || '{}');
+      if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+        for (const [k, v] of Object.entries(raw)) {
+          const q = Math.floor(num(v));
+          if (q > 0) cart.set(k, q);
+        }
+      }
+    } catch (e) { /* data rusak: mulai dari keranjang kosong */ }
+  }
+
+  function buildIndex() {
+    index = new Map();
+    for (const cat of state.data.kategori) for (const item of list(cat.item)) for (const sub of list(item.sub)) {
+      index.set(keyOf(cat, item, sub), { cat, item, sub });
+    }
+  }
+
+  // Buang item yang sudah hilang/habis dan sesuaikan jumlah dengan stok terbaru.
+  function reconcileCart() {
+    let changed = false;
+    for (const [k, q] of [...cart]) {
+      const e = index.get(k);
+      if (!e || !statusOf(e.item, e.sub).ok) { cart.delete(k); changed = true; continue; }
+      const m = Math.min(q, maxQty(e.item, e.sub));
+      if (m !== q) { cart.set(k, m); changed = true; }
+    }
+    if (changed) { saveCart(); toast(t('cartChanged')); }
+  }
+
+  function setQty(key, q) {
+    const e = index.get(key);
+    if (!e) return;
+    q = Math.max(0, Math.min(Math.floor(q), maxQty(e.item, e.sub)));
+    if (q > 0) cart.set(key, q); else cart.delete(key);
+    saveCart();
+    renderCart();
+  }
+
+  function totals() {
+    let count = 0, total = 0, unpriced = 0;
+    for (const [k, q] of cart) {
+      const e = index.get(k);
+      if (!e) continue;
+      count += q;
+      const p = num(e.sub.harga);
+      if (p > 0) total += p * q; else unpriced++;
+    }
+    return { count, total: Math.round(total * 100) / 100, unpriced };
+  }
+
+  function buildMessage() {
+    const cfg = state.data.config || {};
+    const lines = [t('hi').replace('{shop}', str(cfg.nama) || 'admin')];
+    let i = 0;
+    for (const [k, q] of cart) {
+      const e = index.get(k);
+      if (!e) continue;
+      const p = num(e.sub.harga);
+      lines.push(++i + '. ' + [catName(e.cat), str(e.item.nama), str(e.sub.nama)].join(' > '));
+      lines.push('   ' + q + ' × ' + (p > 0 ? fmtPrice(p) + ' = ' + fmtPrice(Math.round(p * q * 100) / 100) : t('priceNone')));
+    }
+    const tt = totals();
+    lines.push(t('total') + ': ' + (tt.total > 0 ? fmtPrice(tt.total) : '-') + (tt.unpriced ? ' ' + t('totalPartial') : ''));
+    lines.push(t('still'));
+    return lines.join('\n');
+  }
+
+  function sendOrder(c) {
+    if (!cart.size) return;
+    const msg = buildMessage();
+    window.open(c.chat(msg), '_blank', 'noopener');
+    if (c.copy && navigator.clipboard) {
+      navigator.clipboard.writeText(msg)
+        .then(() => {
+          const m = t('copied').replace('{c}', c.label);
+          $('#cart-msg').textContent = m; // toast tertutup sheet, jadi tampilkan juga di dalam sheet
+          toast(m);
+        })
+        .catch(() => {});
+    }
+  }
+
+  const findSlot = (key, ctx) =>
+    [...document.querySelectorAll('.ctl')].find((s) => s.dataset.key === key && s.dataset.ctx === ctx);
+
+  // Tombol "Tambah" / stepper (− jumlah +) untuk satu opsi; dipakai di daftar dan di sheet.
+  function paintCtl(slot) {
+    const key = slot.dataset.key, ctx = slot.dataset.ctx;
+    const e = index.get(key);
+    if (!e) return;
+    const q = cart.get(key) || 0;
+    const name = (str(e.sub.nama) || t('unnamed')) + ', ' + str(e.item.nama);
+    const go = (act, nq) => () => {
+      setQty(key, nq);
+      const s = findSlot(key, ctx);
+      const f = s && (s.querySelector('[data-a="' + act + '"]:not(:disabled)') || s.querySelector('button:not(:disabled)'));
+      (f || $('#cart-close')).focus();
+    };
+    if (!q) {
+      slot.replaceChildren(el('button', {
+        type: 'button', class: 'add', 'data-a': 'inc',
+        'aria-label': t('add') + ' ' + name, onclick: go('inc', 1)
+      }, t('add')));
+      return;
+    }
+    slot.replaceChildren(el('span', { class: 'stepper' },
+      el('button', { type: 'button', 'data-a': 'dec', 'aria-label': t('dec') + ' ' + name, onclick: go('dec', q - 1) }, '−'),
+      el('span', { class: 'qty' }, String(q)),
+      el('button', {
+        type: 'button', 'data-a': 'inc', 'aria-label': t('inc') + ' ' + name,
+        disabled: q >= maxQty(e.item, e.sub), onclick: go('inc', q + 1)
+      }, '+')));
+  }
+
+  function renderCartBar() {
+    const bar = $('#cartbar');
+    const tt = totals();
+    bar.hidden = tt.count === 0;
+    bar.replaceChildren(
+      el('span', null, t('cart') + ' · ' + itemsLabel(tt.count)),
+      el('span', null, tt.total > 0 ? fmtPrice(tt.total) + (tt.unpriced ? '+' : '') : ''));
+  }
+
+  function renderSheet() {
+    const dlg = $('#cart');
+    const tt = totals();
+    if (!tt.count) { if (dlg.open) dlg.close(); return; }
+    const rows = [];
+    for (const [k, q] of cart) {
+      const e = index.get(k);
+      if (!e) continue;
+      const p = num(e.sub.harga);
+      const slot = el('span', { class: 'ctl', 'data-key': k, 'data-ctx': 'cart' });
+      paintCtl(slot);
+      rows.push(el('li', { class: 'crow' },
+        el('div', { class: 'cinfo' },
+          el('span', { class: 'cname' }, str(e.sub.nama) || t('unnamed')),
+          el('span', { class: 'cmeta' }, str(e.item.nama)),
+          el('span', { class: 'cprice' + (p > 0 ? '' : ' ask') }, p > 0 ? fmtPrice(Math.round(p * q * 100) / 100) : t('ask'))),
+        slot));
+    }
+    $('#cart-list').replaceChildren(...rows);
+    $('#cart-total').textContent = tt.total > 0 ? fmtPrice(tt.total) + (tt.unpriced ? '+' : '') : '-';
+    $('#cart-note').textContent = tt.unpriced ? t('unpricedNote', tt.unpriced) : '';
+    const cs = contacts();
+    $('#cart-send').replaceChildren(...(cs.length
+      ? cs.map((c, i) => el('button', {
+          type: 'button', class: 'send-btn' + (i ? ' alt' : ''), onclick: () => sendOrder(c)
+        }, t('sendVia').replace('{c}', c.label)))
+      : [el('p', { class: 'note' }, t('noContact'))]));
+  }
+
+  function renderCart() {
+    if (!state.data) return;
+    renderCartBar();
+    document.querySelectorAll('#list .ctl').forEach(paintCtl);
+    if ($('#cart').open) renderSheet();
+  }
+
+  /* ---------- hitung & saring ---------- */
+  function visibleSubs(item) {
+    const q = state.q.trim().toLowerCase();
+    const itemHit = q && str(item.nama).toLowerCase().includes(q);
+    return list(item.sub).filter((s) => {
+      if (state.only && !statusOf(item, s).ok) return false;
+      if (!q || itemHit) return true;
+      return str(s.nama).toLowerCase().includes(q);
+    });
+  }
+
+  function countOptions(n) {
+    if (state.only) return n === 1 ? t('oneAv') : t('manyAv', n);
+    return n === 1 ? t('one') : t('many', n);
+  }
+
+  /* ---------- render ---------- */
+  function renderHeader() {
+    const cfg = state.data.config || {};
+    const name = str(cfg.nama) || 'Katalog';
+    $('#shopname').textContent = name;
+    document.title = name;
+    let ok = 0;
+    for (const cat of state.data.kategori) for (const item of list(cat.item)) for (const s of list(item.sub)) {
+      if (statusOf(item, s).ok) ok++;
+    }
+    $('#summary').textContent = t('avail', ok);
+    $('#contacts').replaceChildren(...contacts().map((c) =>
+      el('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer' }, c.label)));
+  }
+
+  function renderTabs() {
+    $('#tabs').replaceChildren(...state.data.kategori.map((cat, i) =>
+      el('button', {
+        type: 'button',
+        'aria-pressed': String(i === state.cat),
+        onclick: () => { state.cat = i; render(); }
+      }, catName(cat))));
+  }
+
+  function renderSub(cat, item, sub) {
+    const st = statusOf(item, sub);
+    const price = fmtPrice(sub.harga);
+    let slot = null;
+    if (st.ok) {
+      slot = el('span', { class: 'ctl', 'data-key': keyOf(cat, item, sub), 'data-ctx': 'list' });
+      paintCtl(slot);
+    }
+    return el('li', { class: 'sub' },
+      el('span', { class: 'name' }, str(sub.nama) || t('unnamed')),
+      el('span', { class: 'meta' },
+        el('span', { class: 'price' + (price ? '' : ' ask') }, price || t('ask')),
+        el('span', { class: 'pill ' + st.cls }, st.text)),
+      slot);
+  }
+
+  // Gambar per item dari peta IMG (atau field "gambar" di list.json kalau ada). Kosong/gagal = placeholder.
+  function thumbOf(item) {
+    const box = el('span', { class: 'thumb', 'aria-hidden': 'true' });
+    const src = str(IMG[str(item.nama)] || item.gambar).trim();
+    if (src) {
+      const img = el('img', { src, alt: '', loading: 'lazy' });
+      img.addEventListener('error', () => img.remove());
+      box.append(img);
+    }
+    return box;
+  }
+
+  function render() {
+    renderTabs();
+    const box = $('#list');
+    const cat = state.data.kategori[state.cat];
+    const searching = state.q.trim() !== '';
+    const cards = [];
+
+    list(cat.item).forEach((item, idx) => {
+      const subs = visibleSubs(item);
+      if (!subs.length) return;
+      const key = state.cat + '|' + idx;
+      const d = el('details', { class: 'card', open: searching || openKeys.has(key) },
+        el('summary', null,
+          thumbOf(item),
+          el('span', { class: 'head' },
+            el('span', { class: 'title' }, str(item.nama) || t('unnamed')),
+            el('span', { class: 'count' }, countOptions(subs.length)))),
+        el('ul', { class: 'subs' }, subs.map((s) => renderSub(cat, item, s))));
+      d.addEventListener('toggle', () => {
+        if (searching) return;
+        if (d.open) openKeys.add(key); else openKeys.delete(key);
+      });
+      cards.push(d);
+    });
+
+    box.replaceChildren(...(cards.length ? cards : [el('p', { class: 'empty' }, t('empty'))]));
+  }
+
+  function showError(detail) {
+    errDetail = detail;
+    $('#summary').textContent = t('failedSummary');
+    $('#list').replaceChildren(el('div', { class: 'err' },
+      el('p', null, t('errLoad') + (location.protocol === 'file:' ? t('errFile') : t('errGeneric') + ' (' + detail + ')')),
+      el('button', { type: 'button', onclick: load }, t('retry'))));
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = t(n.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-ph]').forEach((n) => { n.placeholder = t(n.dataset.i18nPh); });
+    document.querySelectorAll('[data-i18n-label]').forEach((n) => n.setAttribute('aria-label', t(n.dataset.i18nLabel)));
+    document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    if (state.data) { renderHeader(); render(); renderCart(); }
+    else if (errDetail) showError(errDetail);
+    else $('#summary').textContent = t('loading');
+  }
+
+  /* ---------- muat data ---------- */
+  async function load() {
+    errDetail = null;
+    $('#summary').textContent = t('loading');
+    try {
+      const res = await fetch('list.json?v=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!data || !Array.isArray(data.kategori) || !data.kategori.length) throw new Error('kategori kosong');
+      state.data = data;
+      state.cat = Math.min(state.cat, data.kategori.length - 1);
+      buildIndex();
+      reconcileCart();
+      renderHeader();
+      render();
+      renderCart();
+    } catch (e) {
+      showError(e.message);
+    }
+  }
+
+  document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => {
+    lang = b.dataset.lang;
+    try { localStorage.setItem('lang', lang); } catch (e) { /* abaikan */ }
+    applyLang();
+  }));
+  $('#q').addEventListener('input', (e) => { state.q = e.target.value; if (state.data) render(); });
+  $('#only').addEventListener('change', (e) => { state.only = e.target.checked; if (state.data) render(); });
+
+  $('#cartbar').addEventListener('click', () => {
+    $('#cart-msg').textContent = '';
+    renderSheet();
+    $('#cart').showModal();
+  });
+  $('#cart-close').addEventListener('click', () => $('#cart').close());
+  $('#cart').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+  $('#cart-clear').addEventListener('click', () => { cart.clear(); saveCart(); renderCart(); });
+
+  loadCart();
+  applyLang();
+  load();
+})();
