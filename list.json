@@ -1,0 +1,545 @@
+{
+  "config": {
+    "currency": "USD",
+    "kontak": { "whatsapp": "", "telegram": "", "facebook": "" }
+  },
+  "kategori": [
+    {
+      "id": "jasa",
+      "nama": "Jasa",
+      "item": [
+        {
+          "nama": "Kill Achievement",
+          "tipe": "ready",
+          "sub": [
+            { "nama": "400 Coin", "harga": 0.5, "ready": true },
+            { "nama": "2000 Coin", "harga": 1.5, "ready": true },
+            { "nama": "4000 Coin", "harga": 3, "ready": true }
+          ]
+        },
+        {
+          "nama": "Main Quest",
+          "tipe": "ready",
+          "sub": [
+            { "nama": "Galleria Region", "harga": 1, "ready": true },
+            { "nama": "Vogelburg Region", "harga": 1, "ready": true },
+            { "nama": "Leeme Area", "harga": 1, "ready": true },
+            { "nama": "Izumo Region", "harga": 1, "ready": true },
+            { "nama": "Idris Region", "harga": 1.5, "ready": true },
+            { "nama": "Terrous Region", "harga": 1, "ready": true },
+            { "nama": "Uraba Region", "harga": 1, "ready": true }
+          ]
+        },
+        {
+          "nama": "Coin Mission",
+          "tipe": "ready",
+          "sub": [
+            { "nama": "Galleria Region", "harga": 1, "ready": true },
+            { "nama": "Vogelburg Region", "harga": 1, "ready": true },
+            { "nama": "Leeme Area", "harga": 1, "ready": true },
+            { "nama": "Izumo Region", "harga": 1, "ready": true },
+            { "nama": "Idris Region", "harga": 1.5, "ready": true },
+            { "nama": "Terrous Region", "harga": 1, "ready": true },
+            { "nama": "Uraba Region", "harga": 1, "ready": true }
+          ]
+        },
+        {
+          "nama": "Equipment Creation",
+          "tipe": "ready",
+          "sub": [
+            { "nama": "Saitara Armor", "harga": 3, "ready": true },
+            { "nama": "Saitara Weapon", "harga": 2, "ready": true },
+            { "nama": "Magias Weapon", "harga": 4, "ready": true },
+            { "nama": "Dispel Weapon", "harga": 3, "ready": true },
+            { "nama": "Demist Weapon", "harga": 3, "ready": true },
+            { "nama": "Nemesis Weapon", "harga": 4, "ready": true }
+          ]
+        },
+        {
+          "nama": "Avatar Creation",
+          "tipe": "ready",
+          "sub": [
+            { "nama": "Magias Avatar", "harga": 5, "ready": true },
+            { "nama": "Nemesis Avatar", "harga": 5, "ready": true },
+            { "nama": "Obsidian Avatar", "harga": 1, "ready": true },
+            { "nama": "Love Avatar", "harga": 3, "ready": true }
+          ]
+        },
+        {
+          "nama": "Lost Art Release",
+          "tipe": "ready",
+          "sub": [
+            { "nama": "PvE LA Release", "harga": 6, "ready": true },
+            { "nama": "PvP LA Release", "harga": 6, "ready": true }
+          ]
+        },
+        {
+          "nama": "Gate Run",
+          "tipe": "ready",
+          "sub": [
+            { "nama": "10 Clear", "harga": 1, "ready": true },
+            { "nama": "25 Clear", "harga": 2.5, "ready": true },
+            { "nama": "50 Clear", "harga": 5, "ready": true },
+            { "nama": "100 Clear", "harga": 10, "ready": true }
+          ]
+        },
+        {
+          "nama": "Sticker & Emotion",
+          "tipe": "ready",
+          "sub": [
+            { "nama": "7 Sticker", "harga": 1, "ready": true },
+            { "nama": "14 Sticker", "harga": 2, "ready": true },
+            { "nama": "3 Emotion", "harga": 1, "ready": true },
+            { "nama": "5 Emotion", "harga": 1.5, "ready": true }
+          ]
+        },
+        {
+          "nama": "Quest Items",
+          "tipe": "ready",
+          "sub": [
+            { "nama": "Anniversary Belt", "harga": 1, "ready": true },
+            { "nama": "Watergun Set", "harga": 1, "ready": true },
+            { "nama": "Wooden Baton", "harga": 1, "ready": true },
+            { "nama": "Fish Net", "harga": 1, "ready": true }
+          ]
+        },
+        {
+          "nama": "Drill Equipment",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Accessory", "harga": 1, "stok": 17 },
+            { "nama": "Weapon", "harga": 1, "stok": 29 },
+            { "nama": "Armor", "harga": 1, "stok": 60 }
+          ]
+        },
+        {
+          "nama": "Hammer Equipment",
+          "tipe": "ready",
+          "sub": [
+            { "nama": "1% Critical", "harga": 0.5, "ready": true },
+            { "nama": "2% Critical", "harga": 1, "ready": true }
+          ]
+        },
+        {
+          "nama": "Trade Platinum Items",
+          "tipe": "ready",
+          "sub": [
+            { "nama": "1 Bag", "harga": 1, "ready": true },
+            { "nama": "1 Account", "harga": 3, "ready": true }
+          ]
+        },
+        {
+          "nama": "Ability Max Upgrade",
+          "tipe": "ready",
+          "sub": [
+            { "nama": "Basic Ability", "harga": 0.5, "ready": true },
+            { "nama": "Event Ability (N)", "harga": 1, "ready": true },
+            { "nama": "Arena Ability (A)", "harga": 1, "ready": true },
+            { "nama": "Dispel Ability (C)", "harga": 1, "ready": true },
+            { "nama": "Magias Ability (C)", "harga": 1, "ready": true }
+          ]
+        },
+        {
+          "nama": "Level Up Max",
+          "tipe": "ready",
+          "sub": [
+            { "nama": "1 Job", "harga": 1.5, "ready": true },
+            { "nama": "2 Job", "harga": 2.5, "ready": true }
+          ]
+        },
+        {
+          "nama": "Stats Up Max",
+          "tipe": "ready",
+          "sub": [
+            { "nama": "1 Job", "harga": 1.5, "ready": true },
+            { "nama": "2 Job", "harga": 2.5, "ready": true }
+          ]
+        },
+        {
+          "nama": "Change Job",
+          "tipe": "ready",
+          "sub": [
+            { "nama": "Secondary Normal Job", "harga": 0.5, "ready": true },
+            { "nama": "Tertiary Normal Job", "harga": 1, "ready": true },
+            { "nama": "Secondary Ex Job", "harga": 0.5, "ready": true },
+            { "nama": "Tertiary Ex Job", "harga": 1, "ready": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "items",
+      "nama": "Items",
+      "item": [
+        {
+          "nama": "Kamui R Lv115",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 16, "stok": 0 },
+            { "nama": "Ring", "harga": 7.5, "stok": 1 },
+            { "nama": "Earring", "harga": 7.5, "stok": 2 }
+          ]
+        },
+        {
+          "nama": "Hidden Kamui R Lv115",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 13, "stok": 1 },
+            { "nama": "Ring", "harga": 6.5, "stok": 0 },
+            { "nama": "Earring", "harga": 6.5, "stok": 1 }
+          ]
+        },
+        {
+          "nama": "Kamui R Lv110",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 12, "stok": 0 },
+            { "nama": "Ring", "harga": 6, "stok": 0 },
+            { "nama": "Earring", "harga": 6, "stok": 1 }
+          ]
+        },
+        {
+          "nama": "Heavenly Thunder R Lv115",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 12, "stok": 0 },
+            { "nama": "Ring", "harga": 5.5, "stok": 0 },
+            { "nama": "Earring", "harga": 5.5, "stok": 0 }
+          ]
+        },
+        {
+          "nama": "Nightlight R Lv115",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 13, "stok": 1 },
+            { "nama": "Ring", "harga": 5.5, "stok": 1 },
+            { "nama": "Earring", "harga": 5.5, "stok": 1 }
+          ]
+        },
+        {
+          "nama": "Tutelary R Lv115",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 9, "stok": 0 },
+            { "nama": "Ring", "harga": 4.5, "stok": 0 },
+            { "nama": "Earring", "harga": 4.5, "stok": 1 }
+          ]
+        },
+        {
+          "nama": "Kamui Lv115",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 6, "stok": 2 },
+            { "nama": "Ring", "harga": 3, "stok": 1 },
+            { "nama": "Earring", "harga": 3, "stok": 3 }
+          ]
+        },
+        {
+          "nama": "Heavenly Thunder Lv115",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 4, "stok": 2 },
+            { "nama": "Ring", "harga": 2, "stok": 1 },
+            { "nama": "Earring", "harga": 2, "stok": 2 }
+          ]
+        },
+        {
+          "nama": "Hidden Kamui Lv115",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 4, "stok": 0 },
+            { "nama": "Ring", "harga": 2, "stok": 5 },
+            { "nama": "Earring", "harga": 2, "stok": 2 }
+          ]
+        },
+        {
+          "nama": "Kamui Lv110",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 4, "stok": 2 },
+            { "nama": "Ring", "harga": 2, "stok": 3 },
+            { "nama": "Earring", "harga": 2, "stok": 7 }
+          ]
+        },
+        {
+          "nama": "Phantom R Lv115",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 3, "stok": 0 },
+            { "nama": "Ring", "harga": 4, "stok": 0 },
+            { "nama": "Earring", "harga": 4, "stok": 0 }
+          ]
+        },
+        {
+          "nama": "Sword Master R Lv115",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 3, "stok": 0 },
+            { "nama": "Ring", "harga": 4, "stok": 0 },
+            { "nama": "Earring", "harga": 4, "stok": 0 }
+          ]
+        },
+        {
+          "nama": "Dark Flame R Lv110",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 3, "stok": 0 },
+            { "nama": "Ring", "harga": 1.5, "stok": 0 },
+            { "nama": "Earring", "harga": 1.5, "stok": 0 }
+          ]
+        },
+        {
+          "nama": "Tutelary R Lv110",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 3, "stok": 0 },
+            { "nama": "Ring", "harga": 1.5, "stok": 3 },
+            { "nama": "Earring", "harga": 1.5, "stok": 1 }
+          ]
+        },
+        {
+          "nama": "Hidden Phantom R Lv115",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 3, "stok": 0 },
+            { "nama": "Ring", "harga": 3.5, "stok": 2 },
+            { "nama": "Earring", "harga": 3.5, "stok": 0 }
+          ]
+        },
+        {
+          "nama": "Hidden Sword Master's R Lv115",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 3, "stok": 0 },
+            { "nama": "Ring", "harga": 3.5, "stok": 0 },
+            { "nama": "Earring", "harga": 3.5, "stok": 0 }
+          ]
+        },
+        {
+          "nama": "Nightlight R Lv110",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 4, "stok": 1 },
+            { "nama": "Ring", "harga": 2, "stok": 1 },
+            { "nama": "Earring", "harga": 2, "stok": 2 }
+          ]
+        },
+        {
+          "nama": "Tutelary Lv115",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 3, "stok": 0 },
+            { "nama": "Ring", "harga": 1.5, "stok": 3 },
+            { "nama": "Earring", "harga": 1.5, "stok": 4 }
+          ]
+        },
+        {
+          "nama": "Phantom R Lv110",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 1, "stok": 0 },
+            { "nama": "Ring", "harga": 1.5, "stok": 1 },
+            { "nama": "Earring", "harga": 1.5, "stok": 0 }
+          ]
+        },
+        {
+          "nama": "Sword Master R Lv110",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 1, "stok": 0 },
+            { "nama": "Ring", "harga": 1.5, "stok": 0 },
+            { "nama": "Earring", "harga": 1.5, "stok": 0 }
+          ]
+        },
+        {
+          "nama": "Nightlight Lv115",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 4, "stok": 0 },
+            { "nama": "Ring", "harga": 1.5, "stok": 1 },
+            { "nama": "Earring", "harga": 1.5, "stok": 4 }
+          ]
+        },
+        {
+          "nama": "Hidden Phantom Lv115",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 0.5, "stok": 1 },
+            { "nama": "Ring", "harga": 0.5, "stok": 7 },
+            { "nama": "Earring", "harga": 0.5, "stok": 2 }
+          ]
+        },
+        {
+          "nama": "Hidden Sword Master's Lv115",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 0.5, "stok": 0 },
+            { "nama": "Ring", "harga": 0.5, "stok": 0 },
+            { "nama": "Earring", "harga": 0.5, "stok": 1 }
+          ]
+        },
+        {
+          "nama": "Phantom Lv115",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 0.5, "stok": 1 },
+            { "nama": "Ring", "harga": 0.5, "stok": 2 },
+            { "nama": "Earring", "harga": 0.5, "stok": 1 }
+          ]
+        },
+        {
+          "nama": "Sword Master Lv115",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 0.5, "stok": 2 },
+            { "nama": "Ring", "harga": 0.5, "stok": 2 },
+            { "nama": "Earring", "harga": 0.5, "stok": 4 }
+          ]
+        },
+        {
+          "nama": "Hidden Phantom R Lv110",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 1, "stok": 1 },
+            { "nama": "Ring", "harga": 1, "stok": 0 }
+          ]
+        },
+        {
+          "nama": "Hidden Sword Master's R Lv110",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 1, "stok": 1 },
+            { "nama": "Ring", "harga": 1, "stok": 0 }
+          ]
+        },
+        {
+          "nama": "Dark Flame Lv110",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 0.5, "stok": 1 },
+            { "nama": "Ring", "harga": 0.5, "stok": 7 },
+            { "nama": "Earring", "harga": 0.5, "stok": 3 }
+          ]
+        },
+        {
+          "nama": "Nightlight Lv110",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 2, "stok": 1 },
+            { "nama": "Ring", "harga": 0.5, "stok": 3 },
+            { "nama": "Earring", "harga": 0.5, "stok": 3 }
+          ]
+        },
+        {
+          "nama": "Tutelary Lv110",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Necklace", "harga": 1, "stok": 0 },
+            { "nama": "Ring", "harga": 0.5, "stok": 2 },
+            { "nama": "Earring", "harga": 0.5, "stok": 2 }
+          ]
+        },
+        {
+          "nama": "Equipment",
+          "tipe": "ready",
+          "sub": [
+            { "nama": "Udraco Main Weapon", "harga": 2, "ready": true },
+            { "nama": "Udraco Sub Weapon", "harga": 2, "ready": true },
+            { "nama": "Idrova Head", "harga": 1.5, "ready": true },
+            { "nama": "Idrova Body", "harga": 1.5, "ready": true },
+            { "nama": "Idrova Legs", "harga": 1.5, "ready": true }
+          ]
+        },
+        {
+          "nama": "Guild Mission Avatar",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Frostsvalinn", "harga": 10, "stok": 1 },
+            { "nama": "Frostedda", "harga": 10, "stok": 1 },
+            { "nama": "Frostgreipr", "harga": 10, "stok": 1 },
+            { "nama": "Frostallarhorn", "harga": 10, "stok": 1 },
+            { "nama": "Veneno Peluda Stamper", "harga": 10, "stok": 1 },
+            { "nama": "Veneno Peluda Edge", "harga": 10, "stok": 1 },
+            { "nama": "Veneno Peluda Staff", "harga": 10, "stok": 1 },
+            { "nama": "Veneno Peluda Bow", "harga": 10, "stok": 1 },
+            { "nama": "B Ogre Kaidate", "harga": 10, "stok": 0 },
+            { "nama": "B Ogre Bracer", "harga": 10, "stok": 1 },
+            { "nama": "B Ogre Art Scroll", "harga": 10, "stok": 0 },
+            { "nama": "B Ogre Quiver", "harga": 10, "stok": 1 },
+            { "nama": "B Ogre Short Katana", "harga": 10, "stok": 0 },
+            { "nama": "B Ogre Dragon Kekkai Orb", "harga": 10, "stok": 0 },
+            { "nama": "B Ogre Komainu", "harga": 10, "stok": 0 },
+            { "nama": "B Ogre Demon Case", "harga": 10, "stok": 0 },
+            { "nama": "F. Aves Wolf Mask", "harga": 10, "stok": 0 },
+            { "nama": "F. Aves Dance Mask", "harga": 10, "stok": 0 },
+            { "nama": "F. Aves Strange Mask", "harga": 10, "stok": 0 },
+            { "nama": "F. Aves Student Mask", "harga": 10, "stok": 0 },
+            { "nama": "F. Aves Ogre Mask", "harga": 10, "stok": 0 },
+            { "nama": "F. Aves Fox Mask", "harga": 10, "stok": 0 },
+            { "nama": "F. Aves Evil Mask", "harga": 10, "stok": 0 },
+            { "nama": "F. Aves Jacket Mask", "harga": 10, "stok": 0 },
+            { "nama": "Dharmapala's Aura", "harga": 2.5, "stok": 5 },
+            { "nama": "Hands of the Golden God", "harga": 5, "stok": 1 }
+          ]
+        },
+        {
+          "nama": "Guild Mission Stone",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Frost Mana Cluster", "harga": 10, "stok": 1 },
+            { "nama": "Condensed Poison Crystal", "harga": 10, "stok": 1 },
+            { "nama": "Vermilion Crystal", "harga": 10, "stok": 0 },
+            { "nama": "Fake Aves Beak", "harga": 10, "stok": 1 },
+            { "nama": "Reigning Brynhildr Fragment", "harga": 1, "stok": 30 },
+            { "nama": "Unleashed One Fragment", "harga": 1, "stok": 30 },
+            { "nama": "Chained Blaze Fragment", "harga": 1, "stok": 30 },
+            { "nama": "Noir Egarice Fragment", "harga": 1, "stok": 30 }
+          ]
+        },
+        {
+          "nama": "Rugia",
+          "tipe": "ready",
+          "sub": [
+            { "nama": "1 Billion", "harga": 1.5, "ready": true },
+            { "nama": "2 Billion", "harga": 3, "ready": true }
+          ]
+        },
+        {
+          "nama": "Ore",
+          "tipe": "stok",
+          "sub": [
+            { "nama": "Low Level Ore", "harga": 0.5, "stok": 10 },
+            { "nama": "High Level Ore", "harga": 1, "stok": 10 },
+            { "nama": "★4 Upgrade Stone", "harga": 2, "stok": 50 },
+            { "nama": "★5 Upgrade Stone", "harga": 3, "stok": 50 },
+            { "nama": "★6 Upgrade Stone", "harga": 4, "stok": 50 },
+            { "nama": "★7 Upgrade Stone", "harga": 5, "stok": 50 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "nama": "Tools",
+      "item": [
+        {
+          "nama": "APK",
+          "tipe": "ready",
+          "sub": [
+            { "nama": "AO Mod Oren", "harga": 8, "ready": true },
+            { "nama": "AO Mod Platinum", "harga": 15, "ready": true }
+          ]
+        },
+        {
+          "nama": "Scripts",
+          "tipe": "ready",
+          "sub": [
+            { "nama": "Auto Loot", "harga": 5, "ready": false },
+            { "nama": "AoE All Gate", "harga": 3, "ready": false },
+            { "nama": "AoE All Guild Mission", "harga": 3, "ready": false }
+          ]
+        }
+      ]
+    }
+  ]
+}
