@@ -1,7 +1,7 @@
 {
   "config": {
     "currency": "USD",
-    "kontak": { "whatsapp": "6285774792983", "telegram": "orenaurcus", "facebook": "https://www.facebook.com/share/1PuaEnLS3C/" }
+    "kontak": { "whatsapp": "6285774792983", "telegram": "orenaurcus", "facebook": "https://www.facebook.com/share/1FSV8eREhs/" }
   },
   "kategori": [
     {
@@ -90,7 +90,7 @@
             { "nama": "7 Sticker", "harga": 1, "ready": true },
             { "nama": "14 Sticker", "harga": 2, "ready": true },
             { "nama": "3 Emotion", "harga": 1, "ready": true },
-            { "nama": "5 Emotion", "harga": 0, "ready": true }
+            { "nama": "6 Emotion", "harga": 2, "ready": true }
           ]
         },
         {
@@ -175,268 +175,268 @@
           "nama": "Kamui R Lv115",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 0 },
-            { "nama": "Ring", "harga": 0, "stok": 1 },
-            { "nama": "Earring", "harga": 0, "stok": 1 }
+            { "nama": "Necklace", "harga": 16, "stok": 0 },
+            { "nama": "Ring", "harga": 8, "stok": 1 },
+            { "nama": "Earring", "harga": 8, "stok": 1 }
           ]
         },
         {
           "nama": "Hidden Kamui R Lv115",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 1 },
-            { "nama": "Ring", "harga": 0, "stok": 0 },
-            { "nama": "Earring", "harga": 0, "stok": 1 }
+            { "nama": "Necklace", "harga": 13, "stok": 1 },
+            { "nama": "Ring", "harga": 6.5, "stok": 0 },
+            { "nama": "Earring", "harga": 6.5, "stok": 1 }
           ]
         },
         {
           "nama": "Kamui R Lv110",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 0 },
-            { "nama": "Ring", "harga": 0, "stok": 0 },
-            { "nama": "Earring", "harga": 0, "stok": 1 }
+            { "nama": "Necklace", "harga": 12, "stok": 0 },
+            { "nama": "Ring", "harga": 6, "stok": 0 },
+            { "nama": "Earring", "harga": 6, "stok": 1 }
           ]
         },
         {
           "nama": "Heavenly Thunder R Lv115",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 0 },
-            { "nama": "Ring", "harga": 0, "stok": 0 },
-            { "nama": "Earring", "harga": 0, "stok": 0 }
+            { "nama": "Necklace", "harga": 12, "stok": 0 },
+            { "nama": "Ring", "harga": 5.5, "stok": 0 },
+            { "nama": "Earring", "harga": 5.5, "stok": 0 }
           ]
         },
         {
           "nama": "Nightlight R Lv115",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 1 },
-            { "nama": "Ring", "harga": 0, "stok": 1 },
-            { "nama": "Earring", "harga": 0, "stok": 1 }
+            { "nama": "Necklace", "harga": 13, "stok": 1 },
+            { "nama": "Ring", "harga": 5.5, "stok": 1 },
+            { "nama": "Earring", "harga": 5.5, "stok": 1 }
           ]
         },
         {
           "nama": "Tutelary R Lv115",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 0 },
-            { "nama": "Ring", "harga": 0, "stok": 0 },
-            { "nama": "Earring", "harga": 0, "stok": 1 }
+            { "nama": "Necklace", "harga": 9, "stok": 0 },
+            { "nama": "Ring", "harga": 5, "stok": 0 },
+            { "nama": "Earring", "harga": 5, "stok": 1 }
           ]
         },
         {
           "nama": "Kamui Lv115",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 2 },
-            { "nama": "Ring", "harga": 0, "stok": 1 },
-            { "nama": "Earring", "harga": 0, "stok": 3 }
+            { "nama": "Necklace", "harga": 6, "stok": 2 },
+            { "nama": "Ring", "harga": 3, "stok": 1 },
+            { "nama": "Earring", "harga": 3, "stok": 3 }
           ]
         },
         {
           "nama": "Heavenly Thunder Lv115",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 2 },
-            { "nama": "Ring", "harga": 0, "stok": 1 },
-            { "nama": "Earring", "harga": 0, "stok": 2 }
+            { "nama": "Necklace", "harga": 4, "stok": 2 },
+            { "nama": "Ring", "harga": 2, "stok": 1 },
+            { "nama": "Earring", "harga": 2, "stok": 2 }
           ]
         },
         {
           "nama": "Hidden Kamui Lv115",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 0 },
-            { "nama": "Ring", "harga": 0, "stok": 5 },
-            { "nama": "Earring", "harga": 0, "stok": 2 }
+            { "nama": "Necklace", "harga": 4, "stok": 0 },
+            { "nama": "Ring", "harga": 2, "stok": 5 },
+            { "nama": "Earring", "harga": 2, "stok": 2 }
           ]
         },
         {
           "nama": "Kamui Lv110",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 2 },
-            { "nama": "Ring", "harga": 0, "stok": 3 },
-            { "nama": "Earring", "harga": 0, "stok": 7 }
+            { "nama": "Necklace", "harga": 4, "stok": 2 },
+            { "nama": "Ring", "harga": 2, "stok": 3 },
+            { "nama": "Earring", "harga": 2, "stok": 7 }
           ]
         },
         {
           "nama": "Phantom R Lv115",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 0 },
-            { "nama": "Ring", "harga": 0, "stok": 0 },
-            { "nama": "Earring", "harga": 0, "stok": 0 }
+            { "nama": "Necklace", "harga": 3, "stok": 0 },
+            { "nama": "Ring", "harga": 5, "stok": 0 },
+            { "nama": "Earring", "harga": 5, "stok": 0 }
           ]
         },
         {
           "nama": "Sword Master R Lv115",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 0 },
-            { "nama": "Ring", "harga": 0, "stok": 0 },
-            { "nama": "Earring", "harga": 0, "stok": 0 }
+            { "nama": "Necklace", "harga": 3, "stok": 0 },
+            { "nama": "Ring", "harga": 5, "stok": 0 },
+            { "nama": "Earring", "harga": 5, "stok": 0 }
           ]
         },
         {
           "nama": "Dark Flame R Lv110",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 0 },
-            { "nama": "Ring", "harga": 0, "stok": 0 },
-            { "nama": "Earring", "harga": 0, "stok": 0 }
+            { "nama": "Necklace", "harga": 3, "stok": 0 },
+            { "nama": "Ring", "harga": 1.5, "stok": 0 },
+            { "nama": "Earring", "harga": 1.5, "stok": 0 }
           ]
         },
         {
           "nama": "Tutelary R Lv110",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 0 },
-            { "nama": "Ring", "harga": 0, "stok": 3 },
-            { "nama": "Earring", "harga": 0, "stok": 1 }
+            { "nama": "Necklace", "harga": 3, "stok": 0 },
+            { "nama": "Ring", "harga": 1.5, "stok": 3 },
+            { "nama": "Earring", "harga": 1.5, "stok": 1 }
           ]
         },
         {
           "nama": "Hidden Phantom R Lv115",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 0 },
-            { "nama": "Ring", "harga": 0, "stok": 2 },
-            { "nama": "Earring", "harga": 0, "stok": 0 }
+            { "nama": "Necklace", "harga": 3, "stok": 0 },
+            { "nama": "Ring", "harga": 4, "stok": 2 },
+            { "nama": "Earring", "harga": 4, "stok": 0 }
           ]
         },
         {
           "nama": "Hidden Sword Master's R Lv115",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 0 },
-            { "nama": "Ring", "harga": 0, "stok": 0 },
-            { "nama": "Earring", "harga": 0, "stok": 0 }
+            { "nama": "Necklace", "harga": 3, "stok": 0 },
+            { "nama": "Ring", "harga": 4, "stok": 0 },
+            { "nama": "Earring", "harga": 4, "stok": 0 }
           ]
         },
         {
           "nama": "Nightlight R Lv110",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 1 },
-            { "nama": "Ring", "harga": 0, "stok": 1 },
-            { "nama": "Earring", "harga": 0, "stok": 2 }
+            { "nama": "Necklace", "harga": 4, "stok": 1 },
+            { "nama": "Ring", "harga": 2, "stok": 1 },
+            { "nama": "Earring", "harga": 2, "stok": 2 }
           ]
         },
         {
           "nama": "Tutelary Lv115",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 0 },
-            { "nama": "Ring", "harga": 0, "stok": 3 },
-            { "nama": "Earring", "harga": 0, "stok": 4 }
+            { "nama": "Necklace", "harga": 3, "stok": 0 },
+            { "nama": "Ring", "harga": 1.5, "stok": 3 },
+            { "nama": "Earring", "harga": 1.5, "stok": 4 }
           ]
         },
         {
           "nama": "Phantom R Lv110",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 0 },
-            { "nama": "Ring", "harga": 0, "stok": 1 },
-            { "nama": "Earring", "harga": 0, "stok": 0 }
+            { "nama": "Necklace", "harga": 1, "stok": 0 },
+            { "nama": "Ring", "harga": 1.5, "stok": 1 },
+            { "nama": "Earring", "harga": 1.5, "stok": 0 }
           ]
         },
         {
           "nama": "Sword Master R Lv110",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 0 },
-            { "nama": "Ring", "harga": 0, "stok": 0 },
-            { "nama": "Earring", "harga": 0, "stok": 0 }
+            { "nama": "Necklace", "harga": 1, "stok": 0 },
+            { "nama": "Ring", "harga": 1.5, "stok": 0 },
+            { "nama": "Earring", "harga": 1.5, "stok": 0 }
           ]
         },
         {
           "nama": "Nightlight Lv115",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 0 },
-            { "nama": "Ring", "harga": 0, "stok": 1 },
-            { "nama": "Earring", "harga": 0, "stok": 4 }
+            { "nama": "Necklace", "harga": 4, "stok": 0 },
+            { "nama": "Ring", "harga": 1.5, "stok": 1 },
+            { "nama": "Earring", "harga": 1.5, "stok": 4 }
           ]
         },
         {
           "nama": "Hidden Phantom Lv115",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 1 },
-            { "nama": "Ring", "harga": 0, "stok": 7 },
-            { "nama": "Earring", "harga": 0, "stok": 2 }
+            { "nama": "Necklace", "harga": 0.5, "stok": 1 },
+            { "nama": "Ring", "harga": 0.5, "stok": 7 },
+            { "nama": "Earring", "harga": 0.5, "stok": 2 }
           ]
         },
         {
           "nama": "Hidden Sword Master's Lv115",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 0 },
-            { "nama": "Ring", "harga": 0, "stok": 0 },
-            { "nama": "Earring", "harga": 0, "stok": 1 }
+            { "nama": "Necklace", "harga": 0.5, "stok": 0 },
+            { "nama": "Ring", "harga": 0.5, "stok": 0 },
+            { "nama": "Earring", "harga": 0.5, "stok": 1 }
           ]
         },
         {
           "nama": "Phantom Lv115",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 1 },
-            { "nama": "Ring", "harga": 0, "stok": 2 },
-            { "nama": "Earring", "harga": 0, "stok": 1 }
+            { "nama": "Necklace", "harga": 0.5, "stok": 1 },
+            { "nama": "Ring", "harga": 0.5, "stok": 2 },
+            { "nama": "Earring", "harga": 0.5, "stok": 1 }
           ]
         },
         {
           "nama": "Sword Master Lv115",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 2 },
-            { "nama": "Ring", "harga": 0, "stok": 2 },
-            { "nama": "Earring", "harga": 0, "stok": 4 }
+            { "nama": "Necklace", "harga": 0.5, "stok": 2 },
+            { "nama": "Ring", "harga": 0.5, "stok": 2 },
+            { "nama": "Earring", "harga": 0.5, "stok": 4 }
           ]
         },
         {
           "nama": "Hidden Phantom R Lv110",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 1 },
-            { "nama": "Ring", "harga": 0, "stok": 0 }
+            { "nama": "Necklace", "harga": 1, "stok": 1 },
+            { "nama": "Ring", "harga": 1, "stok": 0 }
           ]
         },
         {
           "nama": "Hidden Sword Master's R Lv110",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 1 },
-            { "nama": "Ring", "harga": 0, "stok": 0 }
+            { "nama": "Necklace", "harga": 1, "stok": 1 },
+            { "nama": "Ring", "harga": 1, "stok": 0 }
           ]
         },
         {
           "nama": "Dark Flame Lv110",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 1 },
-            { "nama": "Ring", "harga": 0, "stok": 7 },
-            { "nama": "Earring", "harga": 0, "stok": 3 }
+            { "nama": "Necklace", "harga": 0.5, "stok": 1 },
+            { "nama": "Ring", "harga": 0.5, "stok": 7 },
+            { "nama": "Earring", "harga": 0.5, "stok": 3 }
           ]
         },
         {
           "nama": "Nightlight Lv110",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 1 },
-            { "nama": "Ring", "harga": 0, "stok": 3 },
-            { "nama": "Earring", "harga": 0, "stok": 3 }
+            { "nama": "Necklace", "harga": 2, "stok": 1 },
+            { "nama": "Ring", "harga": 0.5, "stok": 3 },
+            { "nama": "Earring", "harga": 0.5, "stok": 3 }
           ]
         },
         {
           "nama": "Tutelary Lv110",
           "tipe": "stok",
           "sub": [
-            { "nama": "Necklace", "harga": 0, "stok": 0 },
-            { "nama": "Ring", "harga": 0, "stok": 2 },
-            { "nama": "Earring", "harga": 0, "stok": 2 }
+            { "nama": "Necklace", "harga": 1, "stok": 0 },
+            { "nama": "Ring", "harga": 0.5, "stok": 2 },
+            { "nama": "Earring", "harga": 0.5, "stok": 2 }
           ]
         },
         {
