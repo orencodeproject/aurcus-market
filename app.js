@@ -61,7 +61,7 @@
   const GEAR = { Udraco: { grade: 8, lv: 115 }, Idrova: { grade: 8, lv: 112 } };
   // Catatan kecil di bawah judul kartu, per nama item (kunci teks ada di kamus T).
   const NOTES = { Equipment: 'noteEquip' };
-  const LOW_STOCK = 3; // stok sebanyak ini atau kurang tampil sebagai "Sisa N"
+  const LOW_STOCK = 1; // stok sebanyak ini atau kurang tampil sebagai "Sisa N"
   const ACC_ORDER = ['Necklace', 'Earring', 'Ring']; // urutan tipe accessory di ubin
   // Item "Ore": tiap satuan dijual sebagai paket, tag jumlah ditambahkan di belakang nama.
   const BUNDLE = [[/Level Ore$/i, '[2x9999]'], [/Upgrade Stone$/i, '[x10]']];
