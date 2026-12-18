@@ -38,7 +38,7 @@
       "tipe": "earring",
       "level": 110,
       "varian": "R",
-      "stok": 4
+      "stok": 3
     },
     {
       "id": "KAMUI-R-110-RING",
@@ -46,7 +46,7 @@
       "tipe": "ring",
       "level": 110,
       "varian": "R",
-      "stok": 3
+      "stok": 2
     },
     {
       "id": "KAMUI-NONR-115-NECKLACE",
@@ -134,7 +134,7 @@
       "tipe": "earring",
       "level": 115,
       "varian": "R",
-      "stok": 3
+      "stok": 1
     },
     {
       "id": "HIDDEN_KAMUI-R-115-RING",
@@ -142,7 +142,7 @@
       "tipe": "ring",
       "level": 115,
       "varian": "R",
-      "stok": 1
+      "stok": 0
     },
     {
       "id": "HEAVENLY_THUNDER-NONR-115-NECKLACE",
@@ -366,7 +366,7 @@
       "tipe": "necklace",
       "level": 115,
       "varian": "R",
-      "stok": 3
+      "stok": 2
     },
     {
       "id": "TUTELARY-R-115-EARRING",
@@ -374,7 +374,7 @@
       "tipe": "earring",
       "level": 115,
       "varian": "R",
-      "stok": 3
+      "stok": 0
     },
     {
       "id": "TUTELARY-R-115-RING",
@@ -382,7 +382,7 @@
       "tipe": "ring",
       "level": 115,
       "varian": "R",
-      "stok": 3
+      "stok": 0
     },
     {
       "id": "PHANTOM-R-110-NECKLACE",
@@ -398,7 +398,7 @@
       "tipe": "earring",
       "level": 110,
       "varian": "R",
-      "stok": 7
+      "stok": 6
     },
     {
       "id": "PHANTOM-R-110-RING",
@@ -422,7 +422,7 @@
       "tipe": "earring",
       "level": 115,
       "varian": "R",
-      "stok": 1
+      "stok": 0
     },
     {
       "id": "PHANTOM-R-115-RING",
@@ -438,7 +438,7 @@
       "tipe": "necklace",
       "level": 110,
       "varian": "R",
-      "stok": 6
+      "stok": 5
     },
     {
       "id": "HIDDEN_PHANTOM-R-110-EARRING",
@@ -454,7 +454,7 @@
       "tipe": "ring",
       "level": 110,
       "varian": "R",
-      "stok": 8
+      "stok": 4
     },
     {
       "id": "HIDDEN_PHANTOM-R-115-NECKLACE",
@@ -494,7 +494,7 @@
       "tipe": "earring",
       "level": 110,
       "varian": "R",
-      "stok": 8
+      "stok": 7
     },
     {
       "id": "SWORD_MASTER-R-110-RING",
@@ -550,7 +550,7 @@
       "tipe": "ring",
       "level": 110,
       "varian": "R",
-      "stok": 7
+      "stok": 3
     },
     {
       "id": "HIDDEN_SWORD_MASTERS-R-115-NECKLACE",
@@ -575,6 +575,54 @@
       "level": 115,
       "varian": "R",
       "stok": 9
+    },
+    {
+      "id": "THUNDEROUS-R-115-NECKLACE",
+      "nama": "Thunderous",
+      "tipe": "necklace",
+      "level": 115,
+      "varian": "R",
+      "stok": 2
+    },
+    {
+      "id": "THUNDEROUS-R-115-EARRING",
+      "nama": "Thunderous",
+      "tipe": "earring",
+      "level": 115,
+      "varian": "R",
+      "stok": 1
+    },
+    {
+      "id": "THUNDEROUS-R-115-RING",
+      "nama": "Thunderous",
+      "tipe": "ring",
+      "level": 115,
+      "varian": "R",
+      "stok": 8
+    },
+    {
+      "id": "WHITE_NIGHT-R-115-NECKLACE",
+      "nama": "White Night",
+      "tipe": "necklace",
+      "level": 115,
+      "varian": "R",
+      "stok": 3
+    },
+    {
+      "id": "WHITE_NIGHT-R-115-EARRING",
+      "nama": "White Night",
+      "tipe": "earring",
+      "level": 115,
+      "varian": "R",
+      "stok": 5
+    },
+    {
+      "id": "WHITE_NIGHT-R-115-RING",
+      "nama": "White Night",
+      "tipe": "ring",
+      "level": 115,
+      "varian": "R",
+      "stok": 6
     },
     {
       "id": "DARK_FLAME-R-110-NECKLACE",
