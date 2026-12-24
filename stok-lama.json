@@ -30,7 +30,7 @@
       "tipe": "necklace",
       "level": 110,
       "varian": "R",
-      "stok": 2
+      "stok": 0
     },
     {
       "id": "KAMUI-R-110-EARRING",
@@ -38,7 +38,7 @@
       "tipe": "earring",
       "level": 110,
       "varian": "R",
-      "stok": 3
+      "stok": 0
     },
     {
       "id": "KAMUI-R-110-RING",
@@ -46,7 +46,7 @@
       "tipe": "ring",
       "level": 110,
       "varian": "R",
-      "stok": 2
+      "stok": 0
     },
     {
       "id": "KAMUI-NONR-115-NECKLACE",
